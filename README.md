@@ -65,6 +65,7 @@ These are installed to `~/.local/bin`, which `.zshrc` puts on your `PATH`.
 | fzf | Interactive fuzzy picker. In the shell: `Ctrl-R` searches history, `Ctrl-T` inserts a file path, `Alt-C` jumps into a directory |
 | gh | GitHub CLI |
 | jq | Command-line JSON processor |
+| jless | Interactive viewer for JSON and YAML; collapse and search large files |
 | lazygit | Terminal UI for git |
 | delta (`git-delta`) | Syntax-highlighted diffs for `git diff`, lazygit and herdr-file-viewer |
 | fresh (`fresh-editor`) | Terminal text editor; set as `$EDITOR` in `.zshrc` |
