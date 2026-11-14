@@ -24,7 +24,7 @@ truncate_to_repo = true
 [git_branch]
 style = 'fg:green'
 symbol = ' '
-format = '[on](white) [$symbol$branch ]($style)'
+format = '[on](white) [$symbol$branch]($style)'
 
 [git_status]
 format = "[$untracked$staged$modified$renamed$conflicted$ahead_behind ]($style)"
