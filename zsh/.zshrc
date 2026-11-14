@@ -12,6 +12,7 @@ path=(${path:#$NVM_DIR/*})   # drop inherited nvm entries so nvm re-adds its nod
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
+# Fallback prompt if starship isn't installed (starship replaces it)
 export PS1="%F{135}%1~ %# "
 
 # history setup
@@ -32,7 +33,6 @@ autoload -Uz compinit && compinit
 
 # ---- fzf: Ctrl-R history search, Ctrl-T insert file path, Alt-C cd into dir ----
 source <(fzf --zsh)
-
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # ---- Eza (better ls) -----
@@ -45,6 +45,11 @@ if command -v herdr >/dev/null 2>&1; then source <(herdr completion zsh); fi
 
 # ---- Zoxide (better cd) ----
 eval "$(zoxide init zsh)"
+
+# Starship
+export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
+command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
+# starship config palette $STARSHIP_THEME
 
 # Machine-specific settings and secrets (not tracked in git)
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local

@@ -9,6 +9,7 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 brew "eza"
 brew "zoxide"
+brew "starship"
 
 # CLI tools
 brew "bat"

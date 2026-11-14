@@ -1,6 +1,6 @@
 # TermConfig
 
-My terminal setup: the configs for zsh, Ghostty, herdr, worktrunk, git and fresh, plus a few helper scripts. Configs are symlinked into `$HOME` with [GNU Stow](https://www.gnu.org/software/stow/), so edits made in place go straight into the repo.
+My terminal setup: the configs for zsh, Ghostty, starship, herdr, worktrunk, git and fresh, plus a few helper scripts. Configs are symlinked into `$HOME` with [GNU Stow](https://www.gnu.org/software/stow/), so edits made in place go straight into the repo.
 
 ## Quick start
 
@@ -37,6 +37,7 @@ My terminal setup: the configs for zsh, Ghostty, herdr, worktrunk, git and fresh
 | ----------- | -------------------------------- |
 | `zsh`       | `~/.zshrc`, `~/.zprofile`, `~/.zshenv` |
 | `ghostty`   | `~/.config/ghostty/config`       |
+| `starship`  | `~/.config/starship/starship.toml` (prompt; `ghostty` palette matches Ghostty's Builtin Pastel Dark theme) |
 | `herdr`     | `~/.config/herdr/config.toml`, plus plugin configs under `~/.config/herdr/plugins/config/` (`herdr-file-viewer/config.toml`, `herdr-lazygit/lazygit-user.yml`) |
 | `worktrunk` | `~/.config/worktrunk/config.toml`|
 | `git`       | `~/.config/git/config` (shared settings) and `~/.config/git/ignore` |
@@ -60,6 +61,7 @@ These are installed to `~/.local/bin`, which `.zshrc` puts on your `PATH`.
 | zsh-autosuggestions | Suggests commands from your history as you type |
 | zsh-syntax-highlighting | Highlights commands as you type them |
 | eza | A better `ls` (aliased to `ls`) |
+| [starship](https://starship.rs) | Shell prompt (directory, git branch/status, Python, command duration) |
 | zoxide | A better `cd` that remembers directories you've visited; jump back with part of the name |
 | bat | `cat` with syntax highlighting |
 | fzf | Interactive fuzzy picker. In the shell: `Ctrl-R` searches history, `Ctrl-T` inserts a file path, `Alt-C` jumps into a directory |
