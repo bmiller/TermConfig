@@ -7,7 +7,7 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
-PACKAGES=(zsh ghostty starship herdr worktrunk git fresh gh lazygit scripts)
+PACKAGES=(zsh ghostty starship mise herdr worktrunk git fresh gh lazygit scripts)
 HERDR_INTEGRATIONS=(claude)
 HERDR_PLUGINS=(
   crokily/herdr-lazygit
@@ -25,6 +25,9 @@ brew bundle --file="$REPO_DIR/Brewfile"
 
 echo "Symlinking configs..."
 stow --no-folding --dir="$REPO_DIR" --target="$HOME" --restow "${PACKAGES[@]}"
+
+echo "Installing mise tools (Node)..."
+mise install
 
 echo "Enabling git hooks (gitleaks secret scan)..."
 git -C "$REPO_DIR" config core.hooksPath .githooks
@@ -51,4 +54,4 @@ done
 
 echo "Done. Open a new shell or run: source ~/.zshrc"
 echo "Then: herdr server reload-config"
-echo "Still manual (see README): gh auth login, nvm + Node, and the herdr agent skill (npx)."
+echo "Still manual (see README): gh auth login and the herdr agent skill (npx)."

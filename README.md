@@ -18,7 +18,7 @@ My terminal setup: the configs for zsh, Ghostty, starship, herdr, worktrunk, git
    ./install.sh
    ```
 
-   This runs `brew bundle` on the [`Brewfile`](Brewfile), stows every config package into `$HOME`, turns on the secret-scanning git hook, and installs the herdr integration and plugins. It skips anything that's already done, so it's safe to re-run.
+   This runs `brew bundle` on the [`Brewfile`](Brewfile), stows every config package into `$HOME`, installs Node with mise, turns on the secret-scanning git hook, and installs the herdr integration and plugins. It skips anything that's already done, so it's safe to re-run.
 
 3. **Finish the [manual setup](#manual-setup)** below, then reload:
 
@@ -37,6 +37,7 @@ My terminal setup: the configs for zsh, Ghostty, starship, herdr, worktrunk, git
 | ----------- | -------------------------------- |
 | `zsh`       | `~/.zshrc`, `~/.zprofile`, `~/.zshenv` |
 | `ghostty`   | `~/.config/ghostty/config`       |
+| `mise`      | `~/.config/mise/config.toml` (global tool versions; currently Node LTS) |
 | `starship`  | `~/.config/starship/starship.toml` (prompt; `ghostty` palette matches Ghostty's Builtin Pastel Dark theme) |
 | `herdr`     | `~/.config/herdr/config.toml`, plus plugin configs under `~/.config/herdr/plugins/config/` (`herdr-file-viewer/config.toml`, `herdr-lazygit/lazygit-user.yml`) |
 | `worktrunk` | `~/.config/worktrunk/config.toml`|
@@ -65,6 +66,7 @@ These are installed to `~/.local/bin`, which `.zshrc` puts on your `PATH`.
 | zoxide | A better `cd` that remembers directories you've visited; jump back with part of the name |
 | bat | `cat` with syntax highlighting |
 | fzf | Interactive fuzzy picker. In the shell: `Ctrl-R` searches history, `Ctrl-T` inserts a file path, `Alt-C` jumps into a directory |
+| fd | Fast `find`; fzf uses it to list files (shows hidden files, skips `.git` and `~/Library`) |
 | gh | GitHub CLI |
 | jq | Command-line JSON processor |
 | jless | Interactive viewer for JSON and YAML; collapse and search large files |
@@ -75,6 +77,8 @@ These are installed to `~/.local/bin`, which `.zshrc` puts on your `PATH`.
 | taproom | Terminal UI for Homebrew |
 | worktrunk | Git worktree manager (`wt`) |
 | [herdr](https://herdr.dev) | Terminal multiplexer and agent coordinator |
+| mise | Installs and switches tool versions (Node, Python, ...); replaces nvm and loads much faster. Pin per project with `mise use node@22` |
+| btop | Terminal system monitor: CPU, memory, disk, network and processes |
 | stow | Symlinks the configs in this repo |
 | gitleaks | Scans commits for secrets (pre-commit hook) |
 
@@ -88,23 +92,9 @@ These steps aren't handled by `install.sh`.
 gh auth login
 ```
 
-### Node.js (via nvm)
-
-The herdr skill install below uses `npx`, so you need a current Node. Install it with [nvm](https://github.com/nvm-sh/nvm). `.zshrc` already loads nvm when it's present.
-
-```sh
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.8/install.sh | bash
-source ~/.zshrc
-nvm install --lts
-```
-
-> **Old Node already installed?** If `npx` fails with `npm ERR! cb.apply is not a function`, the machine is using an old system npm. Installing nvm and running `nvm install --lts` fixes it.
->
-> **Check `.zshrc` afterward:** the nvm installer may add its own loading lines to `~/.zshrc`, which is a symlink into this repo. `.zshrc` already has them, so throw the extra lines away with `git -C ~/TermConfig checkout zsh/.zshrc`.
-
 ### herdr agent skill
 
-`install.sh` already installs the Claude [integration](https://herdr.dev/docs/integrations/) and the plugins (listed in `HERDR_INTEGRATIONS` and `HERDR_PLUGINS`). The agent skill needs Node, so install it once nvm is set up:
+`install.sh` already installs the Claude [integration](https://herdr.dev/docs/integrations/) and the plugins (listed in `HERDR_INTEGRATIONS` and `HERDR_PLUGINS`). The agent skill needs Node, which `install.sh` installs with mise:
 
 ```sh
 npx skills add herdrdev/herdr --skill herdr -g

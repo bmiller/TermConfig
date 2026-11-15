@@ -1,0 +1,3 @@
+# Global tool versions (per-project versions go in a mise.toml in that repo)
+[tools]
+node = "lts"

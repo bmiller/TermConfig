@@ -7,10 +7,8 @@ path=("$HOME/.local/bin" $path)
 export EDITOR="fresh"
 export VISUAL="fresh"
 
-export NVM_DIR="$HOME/.nvm"
-path=(${path:#$NVM_DIR/*})   # drop inherited nvm entries so nvm re-adds its node at the front
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+# ---- mise (tool versions: node, python, ...; global list in ~/.config/mise/config.toml) ----
+if command -v mise >/dev/null 2>&1; then eval "$(mise activate zsh)"; fi
 
 # Fallback prompt if starship isn't installed (starship replaces it)
 export PS1="%F{135}%1~ %# "
@@ -34,6 +32,15 @@ autoload -Uz compinit && compinit
 # ---- fzf: Ctrl-R history search, Ctrl-T insert file path, Alt-C cd into dir ----
 source <(fzf --zsh)
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+# /Library is anchored, so it only skips ~/Library when searching from $HOME
+export FZF_DEFAULT_COMMAND="fd --hidden --strip-cwd-prefix --exclude .git --exclude /Library"
+export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+export FZF_ALT_C_COMMAND="fd --type=d --hidden --strip-cwd-prefix --exclude .git --exclude /Library"
+export FZF_DEFAULT_OPTS="--height 50% --layout=default --border --color=hl:#2dd4bf"
+
+# Setup fzf previews
+export FZF_CTRL_T_OPTS="--preview 'bat --color=always -n --line-range :500 {}'"
+export FZF_ALT_C_OPTS="--preview 'eza --icons=always --tree --color=always {} | head -200'"
 
 # ---- Eza (better ls) -----
 alias ls="eza --icons --grid --group-directories-first"
@@ -45,6 +52,7 @@ if command -v herdr >/dev/null 2>&1; then source <(herdr completion zsh); fi
 
 # ---- Zoxide (better cd) ----
 eval "$(zoxide init zsh)"
+alias cd="z"
 
 # Starship
 export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"

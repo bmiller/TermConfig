@@ -14,6 +14,7 @@ brew "starship"
 # CLI tools
 brew "bat"
 brew "fzf"
+brew "fd"
 brew "gh"
 brew "jq"
 brew "jless"
@@ -24,6 +25,8 @@ brew "mole"
 brew "taproom"
 brew "worktrunk"
 brew "herdr"
+brew "mise"
+brew "btop"
 
 # Dotfile management + secret scanning
 brew "stow"
