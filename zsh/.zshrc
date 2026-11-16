@@ -31,8 +31,8 @@ autoload -Uz compinit && compinit
 
 # ---- fzf: Ctrl-R history search, Ctrl-T insert file path, Alt-C cd into dir ----
 source <(fzf --zsh)
-source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
-# /Library is anchored, so it only skips ~/Library when searching from $HOME
+source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+# /Library is anchored, so it only skips ~/Library when searching from $HOME (macOS)
 export FZF_DEFAULT_COMMAND="fd --hidden --strip-cwd-prefix --exclude .git --exclude /Library"
 export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
 export FZF_ALT_C_COMMAND="fd --type=d --hidden --strip-cwd-prefix --exclude .git --exclude /Library"
@@ -63,4 +63,4 @@ command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 
 # Must be sourced last so it can wrap every widget defined above
-source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"

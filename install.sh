@@ -1,13 +1,19 @@
 #!/usr/bin/env bash
 #
 # install.sh — install Homebrew packages, symlink configs into $HOME, and
-# set up herdr integrations and plugins.
+# set up herdr integrations and plugins. Works on macOS and Linux; on a fresh
+# Ubuntu machine run install-linux.sh instead (it installs zsh and Homebrew,
+# then runs this).
 # Safe to re-run.
 
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
-PACKAGES=(zsh ghostty starship mise herdr worktrunk git fresh gh lazygit scripts)
+PACKAGES=(zsh starship mise herdr worktrunk git fresh gh scripts)
+if [[ "$(uname -s)" == "Darwin" ]]; then
+  # ghostty: the terminal app. lazygit: its config lives under ~/Library on macOS.
+  PACKAGES+=(ghostty lazygit)
+fi
 HERDR_INTEGRATIONS=(claude)
 HERDR_PLUGINS=(
   crokily/herdr-lazygit
@@ -24,7 +30,18 @@ echo "Installing Homebrew packages..."
 brew bundle --file="$REPO_DIR/Brewfile"
 
 echo "Symlinking configs..."
-stow --no-folding --dir="$REPO_DIR" --target="$HOME" --restow "${PACKAGES[@]}"
+stow --no-folding --ignore='\.DS_Store' --dir="$REPO_DIR" --target="$HOME" --restow "${PACKAGES[@]}"
+
+if [[ "$(uname -s)" == "Linux" ]]; then
+  # lazygit reads ~/.config/lazygit on Linux; point it at the same repo file
+  lazygit_config="$HOME/.config/lazygit/config.yml"
+  if [[ ! -e "$lazygit_config" || -L "$lazygit_config" ]]; then
+    mkdir -p "$(dirname "$lazygit_config")"
+    ln -sfn "$REPO_DIR/lazygit/Library/Application Support/lazygit/config.yml" "$lazygit_config"
+  else
+    echo "  Skipping lazygit config: $lazygit_config already exists (not a symlink)"
+  fi
+fi
 
 echo "Installing mise tools (Node)..."
 mise install
@@ -35,7 +52,10 @@ git -C "$REPO_DIR" config core.hooksPath .githooks
 echo "Setting up herdr integrations..."
 integration_status="$(herdr integration status 2>&1)"
 for target in "${HERDR_INTEGRATIONS[@]}"; do
-  if grep -q "^${target}: current" <<<"$integration_status"; then
+  # Optional: only integrate agents that are installed on this machine
+  if ! command -v "$target" >/dev/null 2>&1; then
+    echo "  $target: not installed, skipping (install it, then re-run this script)"
+  elif grep -q "^${target}: current" <<<"$integration_status"; then
     echo "  $target: already current"
   else
     herdr integration install "$target"

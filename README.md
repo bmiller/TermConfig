@@ -2,7 +2,7 @@
 
 My terminal setup: the configs for zsh, Ghostty, starship, herdr, worktrunk, git and fresh, plus a few helper scripts. Configs are symlinked into `$HOME` with [GNU Stow](https://www.gnu.org/software/stow/), so edits made in place go straight into the repo.
 
-## Quick start
+## Quick start (macOS)
 
 1. **Install Homebrew**
 
@@ -28,6 +28,26 @@ My terminal setup: the configs for zsh, Ghostty, starship, herdr, worktrunk, git
    ```
 
 > **Existing files:** Stow won't overwrite a real file that's already in place (for example a default `~/.zshrc`). Back it up and delete it, then re-run `./install.sh`. Or run `stow --adopt -t ~ <package>` followed by `git checkout .` to replace it with the repo version.
+
+## Linux (Ubuntu)
+
+```sh
+git clone https://github.com/bmiller/TermConfig.git ~/TermConfig
+cd ~/TermConfig
+./install-linux.sh
+```
+
+This uses `apt` (with `sudo`) to install zsh and the build tools Homebrew needs, installs [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux) in `/home/linuxbrew/.linuxbrew`, then runs `./install.sh`. The CLI tools come from the same `Brewfile`, so versions match the Mac. At the end it prints the `chsh` command to make zsh your default shell, if it isn't already.
+
+Differences from macOS:
+
+- **Skipped:** Ghostty and mole (macOS-only).
+- **Nerd Font:** Homebrew can't install fonts on Linux, so `install-linux.sh` downloads MesloLGS Nerd Font Mono (same font and version as the Mac's Ghostty) into `~/.local/share/fonts`. It's only used by a terminal running on that machine; over SSH, your Mac's Ghostty and font draw the icons. In a local terminal, set the font to `MesloLGS Nerd Font Mono`.
+- **Claude Code is optional:** the herdr integration for Claude is skipped if `claude` isn't installed. Install it later and re-run `./install.sh` to add it.
+- **lazygit:** the config is linked to `~/.config/lazygit/config.yml` instead of `~/Library/Application Support/lazygit/`.
+- **`clean-derived-data.sh`:** still installed (worktrunk's hook calls it) but does nothing, since there's no Xcode.
+
+Then finish the [manual setup](#manual-setup) as on macOS.
 
 ## What's included
 
