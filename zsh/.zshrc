@@ -59,6 +59,11 @@ export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
 command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
 # starship config palette $STARSHIP_THEME
 
+# Report the working directory to the terminal (OSC 7) so Rex and other
+# terminals know each pane's folder.
+_osc7_pwd() { printf '\e]7;file://%s%s\e\\' "$HOST" "${PWD// /%20}" }
+autoload -Uz add-zsh-hook && add-zsh-hook chpwd _osc7_pwd && _osc7_pwd
+
 # Machine-specific settings and secrets (not tracked in git)
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
 

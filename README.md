@@ -1,6 +1,6 @@
 # TermConfig
 
-My terminal setup: the configs for zsh, Ghostty, starship, herdr, worktrunk, git and fresh, plus a few helper scripts. Configs are symlinked into `$HOME` with [GNU Stow](https://www.gnu.org/software/stow/), so edits made in place go straight into the repo.
+My terminal setup: the configs for zsh, Ghostty, starship, herdr, Rex, worktrunk, git and fresh, plus a few helper scripts. Configs are symlinked into `$HOME` with [GNU Stow](https://www.gnu.org/software/stow/), so edits made in place go straight into the repo.
 
 ## Quick start (macOS)
 
@@ -63,6 +63,7 @@ Then finish the [manual setup](#manual-setup) as on macOS.
 | `worktrunk` | `~/.config/worktrunk/config.toml`|
 | `git`       | `~/.config/git/config` (shared settings) and `~/.config/git/ignore` |
 | `lazygit`   | `~/Library/Application Support/lazygit/config.yml` (standalone lazygit; inside herdr it uses `lazygit-user.yml`) |
+| `rex`       | `~/.config/rex/*.lua` (macOS only, since `helpers.lua` uses the Mac app path; key bindings and actions for [Rex](#rex)) |
 | `fresh`     | `~/.config/fresh/config.json`    |
 | `gh`        | `~/.config/gh/config.yml` (settings and aliases; the auth token in `hosts.yml` is not tracked) |
 | `scripts`   | `~/.local/bin/*.sh`              |
@@ -119,6 +120,12 @@ gh auth login
 ```sh
 npx skills add herdrdev/herdr --skill herdr -g
 ```
+
+### Rex
+
+Rex can't be installed with Homebrew yet, so install the app yourself. `install.sh` links its config into `~/.config/rex` and clones the [rex-worktrunk](https://github.com/haxybaxy/rex-worktrunk) plugin there (update it with `git -C ~/.config/rex/rex-worktrunk pull`).
+
+`ship-it.lua` isn't tracked, because the script it runs (`~/shellScripts/ship-it.sh`) isn't either. `init.lua` loads it only if it's there, so on a machine without it the `Ctrl-B Shift-S` binding is just skipped. Copy it into `~/.config/rex/` by hand where you want it.
 
 ### Machine-specific settings and secrets
 

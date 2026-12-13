@@ -12,7 +12,8 @@ REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 PACKAGES=(zsh starship mise herdr worktrunk git fresh gh scripts)
 if [[ "$(uname -s)" == "Darwin" ]]; then
   # ghostty: the terminal app. lazygit: its config lives under ~/Library on macOS.
-  PACKAGES+=(ghostty lazygit)
+  # rex: Rex config (helpers.lua uses the macOS app path; Rex is not in Homebrew).
+  PACKAGES+=(ghostty lazygit rex)
 fi
 HERDR_INTEGRATIONS=(claude)
 HERDR_PLUGINS=(
@@ -40,6 +41,18 @@ if [[ "$(uname -s)" == "Linux" ]]; then
     ln -sfn "$REPO_DIR/lazygit/Library/Application Support/lazygit/config.yml" "$lazygit_config"
   else
     echo "  Skipping lazygit config: $lazygit_config already exists (not a symlink)"
+  fi
+fi
+
+if [[ "$(uname -s)" == "Darwin" ]]; then
+  # rex-worktrunk is a Lua plugin that init.lua requires. It's a git clone,
+  # not tracked here; update it with: git -C ~/.config/rex/rex-worktrunk pull
+  rex_worktrunk="$HOME/.config/rex/rex-worktrunk"
+  if [[ -d "$rex_worktrunk/.git" ]]; then
+    echo "Rex plugin rex-worktrunk: already installed"
+  else
+    echo "Installing Rex plugin rex-worktrunk..."
+    git clone https://github.com/haxybaxy/rex-worktrunk "$rex_worktrunk"
   fi
 fi
 
