@@ -63,7 +63,7 @@ Then finish the [manual setup](#manual-setup) as on macOS.
 | `worktrunk` | `~/.config/worktrunk/config.toml`|
 | `git`       | `~/.config/git/config` (shared settings) and `~/.config/git/ignore` |
 | `lazygit`   | `~/Library/Application Support/lazygit/config.yml` (standalone lazygit; inside herdr it uses `lazygit-user.yml`) |
-| `rex`       | `~/.config/rex/*.lua` (macOS only, since `helpers.lua` uses the Mac app path; key bindings and actions for [Rex](#rex)) |
+| `rex`       | `~/.config/rex/*.lua` and `app-settings.json` (macOS only, since `helpers.lua` uses the Mac app path; key bindings and actions for [Rex](#rex)) |
 | `fresh`     | `~/.config/fresh/config.json`    |
 | `gh`        | `~/.config/gh/config.yml` (settings and aliases; the auth token in `hosts.yml` is not tracked) |
 | `scripts`   | `~/.local/bin/*.sh`              |
@@ -73,6 +73,7 @@ Then finish the [manual setup](#manual-setup) as on macOS.
 These are installed to `~/.local/bin`, which `.zshrc` puts on your `PATH`.
 
 - **`clean-derived-data.sh`**: deletes the Xcode DerivedData folders for a worktree. worktrunk runs it automatically as a `pre-remove` hook.
+- **`rex-settings.sh export|import`**: copies Rex's settings and custom themes between this Mac and `~/.config/rex/app-settings.json`. See [Rex](#rex).
 
 ### Tools (from the Brewfile)
 
@@ -124,6 +125,13 @@ npx skills add herdrdev/herdr --skill herdr -g
 ### Rex
 
 Rex can't be installed with Homebrew yet, so install the app yourself. `install.sh` links its config into `~/.config/rex` and clones the [rex-worktrunk](https://github.com/haxybaxy/rex-worktrunk) plugin there (update it with `git -C ~/.config/rex/rex-worktrunk pull`).
+
+**Settings and themes** (appearance, theme choice, custom themes, tab style, cursor, font size and similar) are stored by macOS in `~/Library/Preferences/com.superlogical.rex.plist`, not in `~/.config/rex`. That file also holds window positions, sessions and server state, and macOS replaces it rather than following a symlink, so it isn't linked. Instead `rex-settings.sh` copies a chosen set of keys to and from `~/.config/rex/app-settings.json`:
+
+- **After changing settings or themes in Rex:** run `rex-settings.sh export`, then commit and push.
+- **On the other Mac:** `git pull`, quit Rex, run `rex-settings.sh import`, and reopen Rex. (`install.sh` runs the import too, when Rex isn't running.)
+
+The network settings (remote control and Tailscale access) are left out on purpose, so each Mac keeps its own. To sync another setting, add its key to `KEYS` in the script.
 
 `ship-it.lua` isn't tracked, because the script it runs (`~/shellScripts/ship-it.sh`) isn't either. `init.lua` loads it only if it's there, so on a machine without it the `Ctrl-B Shift-S` binding is just skipped. Copy it into `~/.config/rex/` by hand where you want it.
 

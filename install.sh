@@ -54,6 +54,16 @@ if [[ "$(uname -s)" == "Darwin" ]]; then
     echo "Installing Rex plugin rex-worktrunk..."
     git clone https://github.com/haxybaxy/rex-worktrunk "$rex_worktrunk"
   fi
+
+  # Rex's settings and themes live in a plist that can't be symlinked, so
+  # copy them in from app-settings.json. It refuses while Rex is running.
+  if [[ -d /Applications/Rex.app ]]; then
+    echo "Importing Rex settings and themes..."
+    "$HOME/.local/bin/rex-settings.sh" import ||
+      echo "  Skipped. Quit Rex, then run: rex-settings.sh import"
+  else
+    echo "Rex isn't installed; skipping its settings (install it, then run: rex-settings.sh import)"
+  fi
 fi
 
 echo "Installing mise tools (Node)..."
