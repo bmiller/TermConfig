@@ -3,13 +3,16 @@ $directory\
 $git_branch\
 ${custom.git_worktree}\
 $git_status\
-$fill\
+$line_break\
+$character"""
+
+# Right side of the input line. Not a $fill on the first line: a full-width
+# line re-wraps when the pane narrows and leaves a blank line behind.
+right_format = """
 $python\
 $docker_context\
 $jobs\
-$cmd_duration\
-$line_break\
-$character"""
+$cmd_duration"""
 
 add_newline = true
 palette = 'ghostty'
